@@ -4,6 +4,11 @@
 Elektrik, su, doğalgaz, internet, telefon, kira ve dijital abonelikler tek ekranda toplanır;
 Vadesi her fatura için gün gün geri sayım tutar.
 
+## Canlı demo
+
+- Tanıtım sayfası: https://yassish.github.io/vadesi/
+- Fatura paneli: https://yassish.github.io/vadesi/panel.html
+
 Site iki parçadan oluşur:
 
 - `index.html` — ürün tanıtım sayfası (hero, sorun/çözüm, özellikler, nasıl çalışır, gizlilik, SSS, CTA).
