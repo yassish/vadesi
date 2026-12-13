@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fatura Paneli — Vadesi</title>
+  <meta name="description" content="Faturalarını tek ekranda takip et. Son ödeme tarihlerini, gecikenleri ve aylık toplamı gör.">
+  <meta name="theme-color" content="#070B10">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Vadesi ana sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.2" y="4.8" width="17.6" height="16" rx="4"/>
+            <path d="M8 2.8v4M16 2.8v4M3.4 9.8h17.2"/>
+            <path d="m8.8 15.4 2.2 2.2 4.4-4.6"/>
+          </svg>
+        </span>
+        <span class="brand-name">Vadesi</span>
+      </a>
+
+      <nav class="app-header-nav" aria-label="Yardımcı menü">
+        <a class="keep" href="index.html">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-right:4px" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Ana sayfa
+        </a>
+        <a href="index.html#ozellikler">Özellikler</a>
+        <a href="index.html#sss">SSS</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Görünümü değiştir" title="Görünümü değiştir">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
+          </svg>
+        </button>
+        <button class="btn btn-primary btn-sm" type="button" id="add-bill">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Fatura ekle
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main container" id="main">
+    <div class="app-intro">
+      <div>
+        <h1>Fatura paneli</h1>
+        <p>Son ödeme tarihine göre sıralanır. Gecikenler kırmızı, bu hafta ödenecekler sarı görünür. Kayıtlar yalnızca bu tarayıcıda saklanır.</p>
+      </div>
+    </div>
+
+    <section class="stats" aria-label="Fatura özeti">
+      <div class="stat">
+        <div class="stat-label"><span class="dot" style="background:var(--brand)"></span>Bekleyen toplam</div>
+        <div class="stat-value" id="stat-total">0,00 ₺</div>
+        <div class="stat-sub" id="stat-total-sub">Ödeme bekleyen fatura yok</div>
+      </div>
+      <div class="stat stat-warn">
+        <div class="stat-label"><span class="dot"></span>7 gün içinde</div>
+        <div class="stat-value" id="stat-week">0,00 ₺</div>
+        <div class="stat-sub" id="stat-week-sub">Bu hafta ödenecek yok</div>
+      </div>
+      <div class="stat stat-danger">
+        <div class="stat-label"><span class="dot"></span>Geciken</div>
+        <div class="stat-value" id="stat-overdue">0,00 ₺</div>
+        <div class="stat-sub" id="stat-overdue-sub">Gecikmiş ödeme yok</div>
+      </div>
+      <div class="stat stat-brand">
+        <div class="stat-label"><span class="dot"></span>Bu ay ödenen</div>
+        <div class="stat-value" id="stat-paid">0,00 ₺</div>
+        <div class="stat-sub" id="stat-paid-sub">Henüz ödeme işaretlenmedi</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="field-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 5 5"/></svg>
+        <input class="input" type="search" id="q" placeholder="Fatura ara…" aria-label="Fatura ara" autocomplete="off">
+      </div>
+      <select class="select" id="cat-filter" aria-label="Kategoriye göre filtrele">
+        <option value="all">Tüm kategoriler</option>
+        <option value="elektrik">Elektrik</option>
+        <option value="su">Su</option>
+        <option value="dogalgaz">Doğalgaz</option>
+        <option value="internet">İnternet</option>
+        <option value="telefon">Telefon</option>
+        <option value="kira">Kira</option>
+        <option value="abonelik">Abonelik</option>
+        <option value="diger">Diğer</option>
+      </select>
+      <select class="select" id="status-filter" aria-label="Duruma göre filtrele">
+        <option value="all">Tüm durumlar</option>
+        <option value="overdue">Geciken</option>
+        <option value="today">Bugün</option>
+        <option value="soon">7 gün içinde</option>
+        <option value="later">7 günden sonra</option>
+      </select>
+      <select class="select" id="sort" aria-label="Sıralama">
+        <option value="due">Vadeye göre</option>
+        <option value="amount">Tutara göre (yüksek)</option>
+        <option value="name">Ada göre (A–Z)</option>
+      </select>
+    </div>
+
+    <div class="list-head">
+      <h2>Bekleyen faturalar</h2>
+      <span class="list-count" id="open-count">0 fatura</span>
+    </div>
+
+    <div class="bill-list" id="bill-list" aria-live="polite"></div>
+    <div class="empty" id="empty" hidden></div>
+
+    <section id="paid-section" hidden aria-label="Ödenen faturalar">
+      <div class="paid-head">
+        <div>
+          <h2>Ödenenler</h2>
+        </div>
+        <button class="text-link" type="button" id="clear-paid">Ödenenleri temizle</button>
+      </div>
+      <div class="paid-list" id="paid-list"></div>
+    </section>
+
+    <div class="app-footer">
+      <p class="muted-note" style="display:flex;align-items:center;gap:7px">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.6v5.2c0 4.2 2.9 7.4 7 8.7 4.1-1.3 7-4.5 7-8.7V6.6L12 3.5Z"/><path d="m9 12 2.1 2.1 4-4.2"/></svg>
+        Veriler sunucuya gönderilmez; yalnızca bu tarayıcının yerel deposunda tutulur.
+      </p>
+      <button class="text-link" type="button" id="clear-all">Tüm kayıtları temizle</button>
+    </div>
+  </main>
+
+  <!-- Fatura ekle / düzenle -->
+  <div class="modal" id="bill-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bill-modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="bill-modal-title">Fatura ekle</h2>
+          <p id="bill-modal-sub">Son ödeme tarihi ve tutarı gir; gerisini Vadesi takip etsin.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Kapat">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <form id="bill-form" novalidate>
+        <input type="hidden" id="bill-id">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="f-title">Fatura adı</label>
+            <input class="input" id="f-title" name="title" type="text" maxlength="60" placeholder="Örn. Elektrik" autocomplete="off" required>
+          </div>
+
+          <div class="form-field">
+            <label for="f-cat">Kategori</label>
+            <select class="select" id="f-cat" name="category">
+              <option value="elektrik">Elektrik</option>
+              <option value="su">Su</option>
+              <option value="dogalgaz">Doğalgaz</option>
+              <option value="internet">İnternet</option>
+              <option value="telefon">Telefon</option>
+              <option value="kira">Kira</option>
+              <option value="abonelik">Abonelik</option>
+              <option value="diger">Diğer</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="f-amount">Tutar (₺)</label>
+            <input class="input" id="f-amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00" required>
+          </div>
+
+          <div class="form-field">
+            <label for="f-due">Son ödeme tarihi</label>
+            <input class="input" id="f-due" name="due" type="date" required>
+          </div>
+
+          <div class="form-field">
+            <label for="f-repeat">Tekrar</label>
+            <select class="select" id="f-repeat" name="repeat">
+              <option value="none">Tek seferlik</option>
+              <option value="monthly">Her ay</option>
+              <option value="yearly">Her yıl</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="form-error" id="form-error" hidden></p>
+
+        <div class="form-actions">
+          <button class="btn btn-quiet" type="button" data-close-modal>Vazgeç</button>
+          <button class="btn btn-primary" type="submit" id="form-submit">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Onay -->
+  <div class="modal" id="confirm-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title" style="max-width:430px">
+      <div class="modal-head">
+        <div>
+          <h2 id="confirm-title">Emin misin?</h2>
+          <p id="confirm-text"></p>
+        </div>
+      </div>
+      <div class="form-actions" style="margin-top:6px">
+        <button class="btn btn-quiet" type="button" id="confirm-cancel">Vazgeç</button>
+        <button class="btn btn-danger" type="button" id="confirm-ok">Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+
+  <script src="assets/main.js"></script>
+  <script src="assets/panel.js"></script>
+</body>
+</html>
